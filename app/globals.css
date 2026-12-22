@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/*
+ * Zeno Team Talk: game night in the school gym.
+ * Painted cinder-block wall with a varsity stripe, felt pennants, an LED
+ * scoreboard and a hardwood floor. The teams bring the color, so the room stays calm.
+ */
+:root {
+  --wall: #e6ebe4;
+  --paper: #fbfcf8;
+  --ink: #16241c;
+  --muted: #4d5f54;
+  --line: #b9c6bb;
+  --green: #0f5a3a;
+  --green-deep: #0a3f29;
+  --gold: #f6b92b;
+  --danger: #a82a1c;
+  --board: #10130f;
+  --board-2: #1d221c;
+  --board-line: #3a4238;
+  --amber: #ffb52e;
+  --led-dim: #8f9a8b;
+  --wood: #d9a566;
+  --wood-line: #c48f50;
+}
+
+@theme inline {
+  --color-wall: var(--wall);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-board: var(--board);
+  --color-board-2: var(--board-2);
+  --color-board-line: var(--board-line);
+  --color-amber: var(--amber);
+  --color-led-dim: var(--led-dim);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-varsity: var(--font-varsity-face), Georgia, serif;
+  --font-led: var(--font-led-face), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    color: var(--ink);
+    background-color: var(--wall);
+    /* Painted cinder blocks, 112 x 56, each row shifted by half a block */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M0 1h112M0 57h112M1 0v56M57 56v56' stroke='%23d3dbd1' stroke-width='2.5'/%3E%3Cpath d='M0 3.5h112M0 59.5h112M3.5 3v53M59.5 59v53' stroke='%23f3f6f1' stroke-width='1.5'/%3E%3C/svg%3E");
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--amber);
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-gold,
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-base font-bold transition-transform duration-100 disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  :is(.btn-primary, .btn-gold, .btn-quiet):not(:disabled):active {
+    transform: translateY(2px);
+  }
+  .btn-primary {
+    @apply bg-green text-white hover:bg-green-deep;
+  }
+  .btn-gold {
+    @apply bg-gold text-ink hover:brightness-105;
+  }
+  .btn-quiet {
+    @apply border-2 border-ink/80 bg-paper text-ink hover:bg-white;
+  }
+  .link {
+    @apply font-bold text-green underline decoration-2 underline-offset-4 hover:text-green-deep;
+  }
+  .label {
+    @apply mb-1 block text-sm font-bold;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-md border-2 border-ink/70 bg-white px-3 text-base text-ink placeholder:text-muted;
+  }
+  .hint {
+    @apply mt-1 text-sm text-muted;
+  }
+  .varsity {
+    font-family: var(--font-varsity);
+    line-height: 1.04;
+    -webkit-text-stroke: 0.028em currentColor;
+    text-wrap: balance;
+  }
+  /* The painted band that runs around the gym */
+  .stripe {
+    height: 26px;
+    background: linear-gradient(var(--green) 0 14px, transparent 14px 18px, var(--gold) 18px 26px);
+  }
+  .floor {
+    background-color: var(--wood);
+    background-image:
+      linear-gradient(90deg, var(--wood-line) 1px, transparent 1px), linear-gradient(90deg, var(--wood-line) 1px, transparent 1px),
+      linear-gradient(var(--wood-line) 1px, transparent 1px);
+    background-size:
+      160px 48px,
+      160px 48px,
+      100% 24px;
+    background-position:
+      0 0,
+      80px 24px,
+      0 0;
+  }
+  .board {
+    @apply rounded-xl bg-board text-white;
+    border: 6px solid var(--board-2);
+    box-shadow:
+      0 0 0 2px var(--board-line),
+      0 18px 30px -18px rgb(10 20 14 / 0.7);
+  }
+  .led {
+    font-family: var(--font-led);
+    font-weight: 900;
+    color: var(--amber);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Ticket stub: a notch bitten out of each side */
+  .ticket {
+    background: var(--paper);
+    -webkit-mask:
+      radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+  .scrub {
+    @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .scrub::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--amber) var(--played, 0%), #485145 var(--played, 0%));
+  }
+  .scrub::-moz-range-track {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--amber) var(--played, 0%), #485145 var(--played, 0%));
+  }
+  .scrub::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid var(--amber);
+  }
+  .scrub::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid var(--amber);
+  }
+}
+
+@keyframes pin-up {
+  0% {
+    transform: translateY(-14px) rotate(-7deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(2px) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+.pin-up {
+  transform-origin: 8% 0;
+  animation: pin-up 0.45s ease-out;
+}
+@keyframes lamp {
+  50% {
+    opacity: 0.35;
+  }
+}
+.lamp {
+  animation: lamp 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-up,
+  .lamp {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
