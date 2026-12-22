@@ -35,8 +35,10 @@ Publishing and deleting need a second, confirming call. The app makes it only fo
 **Claude Code:** this repo includes the MCP config ([`.mcp.json`](.mcp.json)). Open the folder in Claude Code, approve the `zeno` server, then run `/mcp` to sign in. To add it to another project:
 
 ```bash
-claude mcp add --transport http zeno https://podcast-mcp.zenomedia.com/mcp
+claude mcp add --transport http --callback-port 39152 zeno https://podcast-mcp.zenomedia.com/mcp
 ```
+
+Keep the `--callback-port` value: sign-in only accepts that port.
 
 **Other assistants:** add `https://podcast-mcp.zenomedia.com/mcp` as a remote MCP server and sign in when asked.
 

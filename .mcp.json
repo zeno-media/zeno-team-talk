@@ -2,7 +2,10 @@
   "mcpServers": {
     "zeno": {
       "type": "http",
-      "url": "https://podcast-mcp.zenomedia.com/mcp"
+      "url": "https://podcast-mcp.zenomedia.com/mcp",
+      "oauth": {
+        "callbackPort": 39152
+      }
     }
   }
 }
